@@ -1,0 +1,79 @@
+# Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Environment variables
+.env
+.env.local
+.env.production
+.env.development
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+
+# Database
+dev.db
+dev.db-journal
+dating-dev.db
+dating-dev.db-journal
+*.db
+*.db-journal
+prisma/migrations/
+
+# Logs
+*.log
+logs/
+
+# Raw offline scraper / intermediate enrichment data (VM uses compact exam_bank_seed.json.gz)
+imported_exam_data/
+nodejs/src/exam/enriched_*.json
+nodejs/src/exam/all_papers_extracted.json
+nodejs/src/exam/catalog_chapters.json
+nodejs/src/exam/recovered_questions.json
+nodejs/src/exam/pcb_*.json
+nodejs/src/exam/*.py
+nodejs/src/exam/__pycache__/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Media
+**/media/video_notes/
+**/media/certificates/
+**/media/workspaces/
+nodejs/media/exam_images/ex_*.webp
+*.pdf
+
+# Synapse Local
+synapse-local/
+.synapse-venv/
+
+# Mobile App (Capacitor / Android / iOS - local only, never on VM)
+frontend/android/
+frontend/ios/
+frontend/capacitor.config.json
+*.apk
+*.aab
+*.ipa
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+key.properties
+local.properties
+.gradle/
+Pods/
+DerivedData/
+# Master documentation
+LEARNPROOF_MASTER_PRODUCT_BLUEPRINT.md
