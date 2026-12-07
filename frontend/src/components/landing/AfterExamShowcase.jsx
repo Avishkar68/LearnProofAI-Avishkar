@@ -259,6 +259,29 @@ export default function AfterExamShowcase({ onStartPractising }) {
     restDelta: 0.001,
   });
 
+  // Scroll-synchronized card-to-fullscreen expansion between peeking into view and reaching the top navbar
+  const { scrollYProgress: expandRaw } = useScroll({
+    target: sectionRef,
+    offset: ['start 96%', 'start 8%'],
+  });
+
+  const expandProgress = useSpring(expandRaw, {
+    stiffness: 120,
+    damping: 32,
+    bounce: 0,
+    restDelta: 0.001,
+  });
+
+  const cardWidth = useTransform(expandProgress, [0, 1], ['82%', '100%'], { clamp: true });
+  const cardRadius = useTransform(expandProgress, [0, 1], ['32px', '20px'], { clamp: true });
+  const cardY = useTransform(expandProgress, [0, 1], [20, 0], { clamp: true });
+  const cardBorderColor = useTransform(
+    expandProgress,
+    [0, 0.85, 1],
+    ['rgba(253, 186, 116, 0.82)', 'rgba(253, 186, 116, 0.72)', 'rgba(253, 186, 116, 0.65)'],
+    { clamp: true }
+  );
+
   // Scroll-driven light & luminous LearnProof colour transition:
   // Vanilla Cream -> Sunlit Apricot -> Soft Glowing Coral-Peach -> Warm Amber Glow -> Soft Ivory
   const bgColor = useTransform(
@@ -283,16 +306,30 @@ export default function AfterExamShowcase({ onStartPractising }) {
     <section
       id="after-exam"
       ref={sectionRef}
-      className="relative py-4 sm:py-8 px-2 sm:px-4 lg:px-6 bg-gradient-to-b from-orange-50/35 via-white to-white"
+      className="relative w-full py-4 sm:py-8 px-3 sm:px-6 lg:px-8 overflow-x-clip bg-gradient-to-b from-orange-50/35 via-white to-white"
     >
-      {/* Rounded Light Sunlit-Glow Container with Scroll-Linked Color Transition */}
+      {/* Expanding Outer Card Shell: grows smoothly on scroll up to fixed max-w-[1400px] inside viewport bounds */}
       <motion.div
         style={
           prefersReduced
-            ? { backgroundColor: 'rgb(255, 239, 221)' }
-            : { backgroundColor: bgColor }
+            ? {
+                backgroundColor: 'rgb(255, 239, 221)',
+                width: '100%',
+                maxWidth: '1400px',
+                borderRadius: '20px',
+                borderColor: 'rgba(253, 186, 116, 0.65)',
+              }
+            : {
+                backgroundColor: bgColor,
+                width: cardWidth,
+                maxWidth: '1400px',
+                borderRadius: cardRadius,
+                y: cardY,
+                borderColor: cardBorderColor,
+                willChange: 'width, border-radius, transform',
+              }
         }
-        className="relative max-w-[1400px] mx-auto rounded-[2rem] sm:rounded-[3rem] overflow-hidden text-slate-900 shadow-[0_28px_80px_-24px_rgba(249,115,22,0.20)] border border-orange-200/80"
+        className="relative mx-auto overflow-hidden border border-solid text-slate-900 shadow-[0_28px_80px_-24px_rgba(249,115,22,0.20)]"
       >
         {/* Ambient golden-orange & warm rose-coral glow blooms + faint warm dot texture */}
         <motion.div
@@ -313,7 +350,8 @@ export default function AfterExamShowcase({ onStartPractising }) {
           />
         </motion.div>
 
-        <div className="relative z-10 px-4 sm:px-8 lg:px-14 pt-14 sm:pt-20 pb-14 sm:pb-20">
+        {/* Independent Inner Content Layer — centered stable container preventing layout reflow */}
+        <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8 lg:px-12 pt-14 sm:pt-20 pb-14 sm:pb-20">
           {/* 1. Centerpiece Orbit Mascot + Section Hero Header */}
           <div className="max-w-4xl mx-auto text-center mb-14 sm:mb-24">
             {/* Concentric Orbit Ring + Floating Status Chips */}
